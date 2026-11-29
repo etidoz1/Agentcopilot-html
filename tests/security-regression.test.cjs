@@ -25,7 +25,9 @@ test('public property detail never serializes seller contact fields', () => {
   assert.ok(payment.includes('property:publicProperty'));
   assert.ok(!payment.includes('return json({property:row,images:imgs.results||[]}'));
   const marketplace = read('worker.js');
-  assert.ok(marketplace.includes('const {seller_phone,seller_email,...publicProperty}=row'));
+  assert.ok(marketplace.includes('const {seller_phone,seller_email,seller_uid,seller_authority_confirmed,contact_consent,...publicProperty}=row'));
+  assert.ok(marketplace.includes('seller_uid,seller_authority_confirmed,contact_consent,...publicRow'));
+  assert.ok(marketplace.includes('is_own_listing:!!viewerUid&&seller_uid===viewerUid'));
 });
 
 test('listing generation sanitizes prompt before Gemini and output before response', () => {
