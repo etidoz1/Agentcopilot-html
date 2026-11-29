@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /discover.html
+Allow: /faq.html
+Disallow: /admin.html
+Disallow: /owner.html
+Disallow: /profile.html
+Disallow: /payments.html
+Disallow: /payment-result.html
+Disallow: /staging-checkout.html
+Disallow: /staging-payment-result.html
+Disallow: /staging-payments.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /verify-email.html
+
+Sitemap: https://etidoz1.github.io/Agentcopilot-html/sitemap.xml
