@@ -55,7 +55,8 @@ function safeMarketplaceAsset(row,includePrivate=false){
 }
 function validateMarketplaceSubmission(b){
  const category=clean(b.category,24).toLowerCase(),title=redactContactText(clean(b.title,140)),description=redactContactText(clean(b.description,5000)),currency=clean(b.currency||'USD',3).toUpperCase(),price=b.price===''||b.price===null||b.price===undefined?null:money(b.price);
- if(!['property','website','company','opportunity'].includes(category))return {error:'Choose Property, Website, Company or Opportunity.'};
+ if(category==='opportunity')return {error:'Opportunity listings are temporarily closed while we build the Opportunity Discovery Engine.'};
+ if(!['property','website','company'].includes(category))return {error:'Choose Property, Website or Company.'};
  if(/(?:password|passphrase|secret|api[\s_-]*key|access[\s_-]*token|private[\s_-]*key)\s*[:=]/i.test(title+' '+description+' '+JSON.stringify(b.details||{})))return {error:'Do not include passwords, API keys, tokens or private credentials in a listing.'};
  if(!title||!description||description.length<30)return {error:'Add a clear title and a description of at least 30 characters.'};
  if(!/^[A-Z]{3}$/.test(currency)||price!==null&&(!Number.isFinite(price)||price<0))return {error:'Enter a valid price and three-letter currency.'};
@@ -410,6 +411,20 @@ export default {async scheduled(controller,env,ctx){ctx.waitUntil(recheckExterna
  const url=new URL(request.url);if(url.pathname==="/health"&&request.method==="GET")return json({status:"ok",service:"AgentCoPilot property marketplace",database:!!env.DB,ai:!!env.GEMINI_API_KEY,global_search:!!env.TAVILY_API_KEY},200,headers);
  if(origin&&!allowed.includes(origin))return json({error:"Origin not allowed."},403,headers);
  try{
+  if(url.pathname==='/api/opportunities/waitlist'&&request.method==='POST'){
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS opportunities_waitlist (email TEXT PRIMARY KEY,interest TEXT NOT NULL DEFAULT 'general',country TEXT NOT NULL DEFAULT '',source TEXT NOT NULL DEFAULT 'opportunities-page',created_at TEXT NOT NULL)").run();
+   await env.DB.prepare("CREATE TABLE IF NOT EXISTS opportunities_waitlist_rate (ip_hash TEXT PRIMARY KEY,window_started INTEGER NOT NULL,request_count INTEGER NOT NULL DEFAULT 0)").run();
+   const b=await request.json().catch(()=>({}));
+   if(clean(b.website,200))return json({success:true,message:'You are on the launch interest list.'},201,headers);
+   const email=clean(b.email,254).toLowerCase(),interest=clean(b.interest,40),country=clean(b.country,80);
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return json({error:'Enter a valid email address.'},400,headers);
+   const allowedInterest=['invest','partner','funding','acquire','collaborate','general'];if(!allowedInterest.includes(interest))return json({error:'Choose a valid interest.'},400,headers);
+   const ip=request.headers.get('CF-Connecting-IP')||'unknown',digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip)),ipHash=Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,'0')).join(''),now=Date.now(),hour=60*60*1000;
+   await env.DB.prepare("INSERT INTO opportunities_waitlist_rate (ip_hash,window_started,request_count) VALUES (?,?,1) ON CONFLICT(ip_hash) DO UPDATE SET request_count=CASE WHEN window_started<? THEN 1 ELSE request_count+1 END,window_started=CASE WHEN window_started<? THEN ? ELSE window_started END").bind(ipHash,now,now-hour,now-hour,now).run();
+   const rate=await env.DB.prepare('SELECT request_count FROM opportunities_waitlist_rate WHERE ip_hash=?').bind(ipHash).first();if((rate?.request_count||0)>5)return json({error:'Too many attempts. Please try again later.'},429,headers);
+   await env.DB.prepare("INSERT INTO opportunities_waitlist (email,interest,country,source,created_at) VALUES (?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET interest=excluded.interest,country=excluded.country").bind(email,interest,country,'opportunities-page',new Date(now).toISOString()).run();
+   return json({success:true,message:'You are on the list. We will use this email for Opportunities launch updates.'},201,headers);
+  }
   if(url.pathname==="/api/payments/checkout"&&request.method==="POST"){
    const user=await currentUser(request,env);if(!user)return json({error:"Please sign in before making a payment."},401,headers);if(!user.email)return json({error:"Your account needs a valid email address for payment checkout."},400,headers);const b=await request.json();return await createPaymentCheckout(env,user,b,headers);
   }
