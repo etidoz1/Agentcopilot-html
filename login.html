@@ -69,7 +69,7 @@
                 if (!credential.user.emailVerified) { await sendEmailVerification(credential.user); await signOut(auth); throw new Error("Your email is not verified yet. We sent a fresh verification link. Open it, then sign in again."); }
                 const profile = await getDoc(doc(db, "users", credential.user.uid));
                 const role = String(profile.exists() ? (profile.data().role || "user") : "user").toLowerCase();
-                window.location.replace(["admin", "owner"].includes(role) ? "./admin.html" : "./index.html");
+                window.location.replace(["admin", "owner"].includes(role) ? "./admin.html" : "./dashboard.html");
             } catch (error) {
                 if (auth.currentUser) await signOut(auth);
                 btn.innerText = "Sign In";
