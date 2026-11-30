@@ -69,7 +69,9 @@
                 if (!credential.user.emailVerified) { await sendEmailVerification(credential.user); await signOut(auth); throw new Error("Your email is not verified yet. We sent a fresh verification link. Open it, then sign in again."); }
                 const profile = await getDoc(doc(db, "users", credential.user.uid));
                 const role = String(profile.exists() ? (profile.data().role || "user") : "user").toLowerCase();
-                window.location.replace(["admin", "owner"].includes(role) ? "./admin.html" : "./dashboard.html");
+                let companyAccount=profile.exists() && profile.data().accountType === "company";
+                try { const r=await fetch("https://agentcopilot-html.miaj66355.workers.dev/api/company/me",{headers:{Authorization:"Bearer "+await credential.user.getIdToken()}}); if(r.ok){const d=await r.json();companyAccount=companyAccount||!!d.company;} } catch (_) {}
+                window.location.replace(["admin", "owner"].includes(role) ? "./admin.html" : (companyAccount ? "./company.html" : "./dashboard.html"));
             } catch (error) {
                 if (auth.currentUser) await signOut(auth);
                 btn.innerText = "Sign In";

@@ -26,6 +26,19 @@
                 <input type="text" id="name" placeholder="Full Name" required>
                 <input type="email" id="email" placeholder="Email address" required>
                 <select id="country" autocomplete="country-name" required aria-label="Country"><option value="">Select your country</option></select>
+                <label for="accountType" style="display:block;text-align:left;font-size:.85rem;margin:0 0 7px">Account type</label>
+                <select id="accountType" required><option value="individual">Individual account</option><option value="company">Company account</option></select>
+                <section id="companyFields" hidden style="text-align:left;border:1px solid var(--border-color);border-radius:10px;padding:14px;margin:0 0 16px">
+                  <strong style="display:block;margin-bottom:10px">Company information</strong>
+                  <input id="companyName" type="text" placeholder="Registered company name">
+                  <input id="companyReg" type="text" placeholder="Business registration number (if available)">
+                  <input id="companyCategory" type="text" placeholder="Business category (e.g. Real Estate Agency)" >
+                  <input id="companyWebsite" type="url" placeholder="Company website (https://...)" >
+                  <input id="companyPhone" type="tel" placeholder="Company phone number">
+                  <input id="companyAddress" type="text" placeholder="Business address">
+                  <textarea id="companyDescription" rows="3" placeholder="Describe what your company does (at least 30 characters)" style="width:100%;padding:12px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-primary);margin-bottom:12px"></textarea>
+                  <small style="color:var(--text-muted)">Company profiles begin as pending review. Registration does not automatically mean the company is verified.</small>
+                </section>
                 <input type="password" id="password" placeholder="Password (min 6 chars)" required>
                 <button type="submit" id="register-btn">Create Account</button>
             </form>
@@ -63,6 +76,10 @@
         countries.sort((a,b) => a[1].localeCompare(b[1]));
         countries.forEach(([code,name]) => { const option=document.createElement("option"); option.value=name; option.textContent=name; option.dataset.code=code; countrySelect.appendChild(option); });
 
+        const accountType=document.getElementById('accountType'),companyFields=document.getElementById('companyFields');
+        function toggleCompanyFields(){const isCompany=accountType.value==='company';companyFields.hidden=!isCompany;['companyName','companyCategory','companyDescription'].forEach(id=>document.getElementById(id).required=isCompany);}
+        accountType.addEventListener('change',toggleCompanyFields);toggleCompanyFields();
+
         document.getElementById('register-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('name').value;
@@ -71,6 +88,13 @@
             const countrySelect = document.getElementById('country');
             const country = countrySelect.value;
             const countryCode = countrySelect.selectedOptions[0]?.dataset.code || "";
+            const accountType = document.getElementById('accountType').value;
+            const companyDraft = accountType==='company' ? {
+              name:document.getElementById('companyName').value.trim(),registration_number:document.getElementById('companyReg').value.trim(),
+              country,category:document.getElementById('companyCategory').value.trim(),email:email.trim().toLowerCase(),
+              website:document.getElementById('companyWebsite').value.trim(),phone:document.getElementById('companyPhone').value.trim(),
+              address:document.getElementById('companyAddress').value.trim(),description:document.getElementById('companyDescription').value.trim()
+            } : null;
             const btn = document.getElementById('register-btn');
             const errorMsg = document.getElementById('error-msg');
             if (!country || !countryCode) { errorMsg.innerText = "Please select your country."; errorMsg.style.display = "block"; return; }
@@ -90,6 +114,8 @@
                     country: country,
                     countryCode: countryCode,
                     role: "user",
+                    accountType: accountType,
+                    ...(companyDraft ? { companyDraft } : {}),
                     createdAt: new Date().toISOString()
                 });
 
