@@ -8,11 +8,13 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="./style.css">
     <style>
-        .login-container { display: flex; justify-content: center; align-items: center; height: 100vh; width: 100%; }
-        .login-box { background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 40px; border-radius: 12px; width: 100%; max-width: 400px; text-align: center; }
+        .login-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; height: auto; width: 100%; padding: 24px 16px; }
+        .login-box { background-color: var(--bg-card); border: 1px solid var(--border-color); padding: 28px; border-radius: 12px; width: 100%; max-width: 520px; text-align: center; }
         .login-box h2 { margin-bottom: 8px; }
         .login-box p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem; }
-        .login-box input, .login-box select { width: 100%; padding: 12px; margin-bottom: 16px; border-radius: 8px; background: #09090B; border: 1px solid #27272A; color: white; }
+        .login-box input, .login-box select { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); }
+        body { min-height: 100vh; height: auto; overflow-y: auto; }
+        .login-box textarea { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-main); }
         .login-box button { width: 100%; padding: 12px; border-radius: 8px; background: var(--accent); color: black; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s; }
         .login-box button:hover { opacity: 0.9; }
     </style>
