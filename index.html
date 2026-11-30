@@ -15,6 +15,12 @@
 @media(max-width:900px){.links{gap:15px}.hero{grid-template-columns:1fr;gap:25px;padding-top:54px}.hero-visual{min-height:410px}.category-grid{grid-template-columns:repeat(2,1fr)}.feature-band{grid-template-columns:1fr}.feature-band img{height:300px}}
 @media(max-width:650px){.wrap{width:min(100% - 28px,1180px)}.nav{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--panel);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.actions .login{display:none}.brand{font-size:1rem}.hero{padding:43px 0 30px}.hero h1{font-size:2.55rem}.hero p{font-size:1rem}.hero-visual{min-height:340px}.hero-photo{inset:0 18px 20px 0}.float-card{width:180px;padding:13px}.float-pill{left:-5px;top:15px}.section{padding:52px 0}.category-grid{gap:10px}.category{min-height:245px}.category-copy{padding:14px}.category-copy h3{font-size:1.08rem}.category-copy p{font-size:.78rem}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px}.gallery figure:first-child{grid-row:span 2}.gallery figure:last-child{grid-column:span 2}.launch{grid-template-columns:1fr;padding:25px}.launch .btn{width:100%}.steps{grid-template-columns:1fr}.feature-band{padding:16px}.feature-band img{height:230px}.trustline{gap:10px 18px}}
 </style>
+
+<style>
+/* Keep the header sign-up action compact and balanced with the navigation. */
+.topbar .actions > a.btn.primary { padding: 8px 13px; min-height: 38px; font-size: .86rem; border-radius: 10px; }
+@media (max-width: 650px) { .topbar .actions > a.btn.primary { padding: 7px 11px; min-height: 36px; font-size: .82rem; } }
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="./index.html"><span class="brandmark">AC</span>AgentCoPilot</a><nav class="links" id="mainLinks"><a href="#marketplace">Explore</a><a href="#ai">AI Tools</a><a href="#how">How it works</a><a href="#trust">Trust & safety</a></nav><div class="actions"><button class="btn theme" id="themeToggle" aria-label="Toggle colour theme">☼</button><a class="btn ghost login" href="./login.html">Log in</a><a class="btn primary" href="./register.html">Get started</a><button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div></div></header>
