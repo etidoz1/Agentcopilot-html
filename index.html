@@ -1,106 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="_wI6A2iczKrXkI0rsIBPoVfWLr3MJH92IPWIi2JQ2RU" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgentCopilot Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="./style.css?v=notification-theme-fix-20261126-2">
-    <style>
-      .payment-history{margin-top:20px;min-width:0}.payment-table-scroll{width:100%;overflow-x:auto}.payment-history table{width:100%;border-collapse:collapse;min-width:680px}.payment-history th,.payment-history td{text-align:left;padding:11px 9px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.84rem;vertical-align:top}.payment-history th{color:#a1a1aa;font-size:.76rem}.payment-history small{display:block;color:#a1a1aa;margin-top:4px;overflow-wrap:anywhere}.payment-history td{overflow-wrap:anywhere}@media(max-width:700px){.payment-table-scroll{overflow:visible}.payment-history table{min-width:0;display:block}.payment-history thead{display:none}.payment-history tbody{display:grid;gap:10px}.payment-history tr{display:block;padding:8px 11px;border:1px solid #333;border-radius:10px;background:rgba(9,13,20,.62)}.payment-history td{display:grid;grid-template-columns:35% minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}.payment-history td:last-child{border-bottom:0}.payment-history td:nth-child(1)::before{content:'Date';color:#a1a1aa;font-size:.72rem}.payment-history td:nth-child(2)::before{content:'Property / type';color:#a1a1aa;font-size:.72rem}.payment-history td:nth-child(3)::before{content:'Your role';color:#a1a1aa;font-size:.72rem}.payment-history td:nth-child(4)::before{content:'Amount';color:#a1a1aa;font-size:.72rem}.payment-history td:nth-child(5)::before{content:'Status';color:#a1a1aa;font-size:.72rem}.payment-history td:nth-child(6)::before{content:'Reference';color:#a1a1aa;font-size:.72rem}.payment-history td[colspan]{display:block;text-align:center}.payment-history td[colspan]::before{content:none}}
-    
-.dashboard-notification-section{margin-top:20px;min-width:0}.dashboard-notice{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:13px 10px;border-top:1px solid rgba(255,255,255,.1)}.dashboard-notice.unread{background:rgba(16,185,129,.07);border-radius:8px}.dashboard-notice p{margin:6px 0;color:#d4d4d8;font-size:.9rem;overflow-wrap:anywhere}.dashboard-notice small{color:#a1a1aa}.dashboard-notice a{color:#6ee7b7;white-space:nowrap;text-decoration:none}.dashboard-notice-empty{color:#a1a1aa;padding:12px 4px;font-size:.9rem}
+<meta name="google-site-verification" content="_wI6A2iczKrXkI0rsIBPoVfWLr3MJH92IPWIi2JQ2RU" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AgentCoPilot is a global marketplace to discover property, websites, companies and business opportunities, with AI-powered discovery tools.">
+<meta name="theme-color" content="#07111f">
+<title>AgentCoPilot — Find property. Discover businesses. Unlock opportunities.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2b;--panel2:#10243a;--ink:#f4f7fb;--muted:#aab9ca;--line:rgba(255,255,255,.12);--blue:#68a9ff;--cyan:#67e1dc;--gold:#f2c879;--shadow:0 24px 70px rgba(0,0,0,.28)}
+:root[data-theme="light"],body.light-mode{color-scheme:light;--bg:#f5f8fc;--panel:#fff;--panel2:#edf4fb;--ink:#122033;--muted:#52647a;--line:rgba(16,38,64,.13);--shadow:0 20px 55px rgba(31,57,88,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font:800 1.12rem Manrope,sans-serif;letter-spacing:-.04em}.brandmark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5ca8ff,#65dfd5);color:#061321;font-weight:900}.links{display:flex;align-items:center;gap:26px;color:var(--muted);font-size:.92rem}.links a:hover{color:var(--ink)}.actions{display:flex;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 17px;font-weight:700;border:1px solid var(--line);min-height:44px}.btn.primary{background:linear-gradient(135deg,#70b5ff,#65ded7);color:#071321;border:0;box-shadow:0 10px 28px rgba(74,166,229,.2)}.btn.ghost{background:var(--panel)}.theme{width:43px;padding:0;background:var(--panel);color:var(--ink);cursor:pointer}.menu{display:none;background:none;color:var(--ink);border:0;font-size:1.5rem}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:44px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.hero h1{font:800 clamp(2.55rem,5.4vw,4.65rem)/1.06 Manrope,sans-serif;letter-spacing:-.065em;margin:20px 0}.hero h1 span{background:linear-gradient(100deg,#78b8ff,#68e0d8);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:1.1rem;color:var(--muted);max-width:580px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 20px}.micro{font-size:.84rem!important;color:var(--muted)}.hero-visual{position:relative;min-height:470px}.hero-photo{position:absolute;inset:0 34px 25px 0;border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.hero-photo img{width:100%;height:100%;object-fit:cover}.float-card{position:absolute;right:0;bottom:0;width:220px;padding:17px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}.float-card strong{display:block;font:700 1rem Manrope}.float-card small{color:var(--muted)}.float-pill{position:absolute;left:-15px;top:32px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-weight:700}.trustline{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.trustline span:before{content:'✓';color:var(--cyan);font-weight:900;margin-right:7px}.section{padding:76px 0}.section-head{max-width:690px;margin-bottom:30px}.kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.76rem}.section h2{font:800 clamp(1.9rem,3.6vw,3rem)/1.13 Manrope,sans-serif;letter-spacing:-.045em;margin:10px 0}.section-head p{color:var(--muted);font-size:1.02rem}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.category{position:relative;min-height:330px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}.category img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .6s}.category:hover img{transform:scale(1.06)}.category:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(4,12,23,.88) 100%)}.category-copy{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:20px;color:white}.category-copy small{color:#b8e8f1;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.category-copy h3{font:700 1.35rem Manrope;margin:5px 0}.category-copy p{font-size:.88rem;color:#e1e9f1;margin:0}.arrow{display:inline-block;margin-top:12px;font-weight:700;color:#8be4e1}.feature-band{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:26px}.feature-band img{width:100%;height:350px;object-fit:cover;border-radius:18px}.feature-band p{color:var(--muted)}.feature-list{display:grid;gap:13px;margin:22px 0}.feature-list div{display:flex;gap:12px;align-items:flex-start}.check{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:rgba(103,225,220,.14);color:var(--cyan);font-weight:900}.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:210px 210px;gap:14px}.gallery figure{margin:0;overflow:hidden;border-radius:18px;position:relative}.gallery figure:first-child{grid-row:span 2}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.gallery figure:hover img{transform:scale(1.05)}.gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 16px 14px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.72))}.launch{padding:42px;border-radius:26px;background:linear-gradient(120deg,#123253,#123b46);color:#f5fbff;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;overflow:hidden}.launch p{color:#d2e2ed;margin-bottom:0}.launch .btn{background:#f5fbff;color:#102235;border:0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{padding:23px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--panel2);color:var(--cyan);margin-bottom:14px}.step p{color:var(--muted);margin-bottom:0}.footer{padding:42px 0 30px;border-top:1px solid var(--line);color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.fineprint{font-size:.8rem;margin-top:24px;color:var(--muted)}
+@media(max-width:900px){.links{gap:15px}.hero{grid-template-columns:1fr;gap:25px;padding-top:54px}.hero-visual{min-height:410px}.category-grid{grid-template-columns:repeat(2,1fr)}.feature-band{grid-template-columns:1fr}.feature-band img{height:300px}}
+@media(max-width:650px){.wrap{width:min(100% - 28px,1180px)}.nav{height:66px}.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--panel);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.actions .login{display:none}.brand{font-size:1rem}.hero{padding:43px 0 30px}.hero h1{font-size:2.55rem}.hero p{font-size:1rem}.hero-visual{min-height:340px}.hero-photo{inset:0 18px 20px 0}.float-card{width:180px;padding:13px}.float-pill{left:-5px;top:15px}.section{padding:52px 0}.category-grid{gap:10px}.category{min-height:245px}.category-copy{padding:14px}.category-copy h3{font-size:1.08rem}.category-copy p{font-size:.78rem}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px}.gallery figure:first-child{grid-row:span 2}.gallery figure:last-child{grid-column:span 2}.launch{grid-template-columns:1fr;padding:25px}.launch .btn{width:100%}.steps{grid-template-columns:1fr}.feature-band{padding:16px}.feature-band img{height:230px}.trustline{gap:10px 18px}}
 </style>
-
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                <div class="logo-left">
-                    <div class="logo-icon"><i data-lucide="home"></i></div>
-                    <span class="logo-text">AgentCopilot</span>
-                </div>
-                <button class="close-menu" type="button" aria-label="Close menu"><i data-lucide="x"></i></button>
-            </div>
-            
-            <nav class="nav-menu">
-                <a href="./index.html" class="nav-item active">
-                    <i data-lucide="layout-dashboard"></i> Dashboard
-                </a>
-                <a href="./leads.html" class="nav-item">
-                    <i data-lucide="users"></i> CRM Leads
-                </a>
-                <a href="./ai-tools.html" class="nav-item">
-                    <i data-lucide="sparkles"></i> AI Tools
-                </a>
-                <a href="./market-hub.html" class="nav-item">
-                    <i data-lucide="store"></i> Marketplace
-                </a>
-                
-            </nav>
-                        
-
-            <button id="logout-btn" class="logout-btn" type="button">
-                <i data-lucide="log-out"></i>
-                <span>Logout</span>
-            </button>
-        </aside>
-        
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="top-navbar">
-                <div class="menu-toggle"><i data-lucide="menu"></i></div>
-                <div class="user-profile">
-                    <i data-lucide="bell" class="notification-icon"></i>
-                    <div class="avatar">JE</div>
-                </div>
-            </header>
-
-            <div class="dashboard-content">
-                <div class="welcome-section">
-                    <p class="date">YOUR PROPERTY WORKSPACE</p>
-                    <h1>Welcome to <span class="text-gradient">AgentCoPilot.</span></h1>
-                    <p class="subtitle">Find properties, publish listings and connect buyers with sellers.</p>
-                </div>
-
-                <div class="stats-grid">
-                    <a href="./ai-tools.html" class="stat-card" style="text-decoration:none; color:inherit; display:block;">
-                        <div class="stat-header"><span class="stat-title">For buyers</span><div class="stat-icon"><i data-lucide="search"></i></div></div>
-                        <div class="stat-value" style="font-size:1.35rem;">Find a property</div>
-                        <div class="stat-trend">Tell AI what home you need and search published listings.</div>
-                    </a>
-                    <a href="./ai-tools.html#seller-panel" class="stat-card" style="text-decoration:none; color:inherit; display:block;">
-                        <div class="stat-header"><span class="stat-title">For sellers</span><div class="stat-icon"><i data-lucide="house-plus"></i></div></div>
-                        <div class="stat-value" style="font-size:1.35rem;">List a property</div>
-                        <div class="stat-trend">Upload real photos, property details and your contact information.</div>
-                    </a>
-                </div>
-                <section class="table-container payment-history" id="owner-payment-section">
-                    <h2>My payment activity</h2>
-                    <p class="text-muted">Payments you have made as a buyer or received for your property listings. Test transactions are not real funds.</p>
-                    <div class="payment-table-scroll"><table><thead><tr><th>Date</th><th>Property / type</th><th>Your role</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="owner-payments"><tr><td colspan="6">Loading payment records…</td></tr></tbody></table></div>
-                </section>
-                <section class="table-container dashboard-notification-section" id="dashboard-notification-section">
-                    <h2>Recent notifications</h2>
-                    <p class="text-muted">Payment confirmations and important account updates appear here.</p>
-                    <div id="dashboard-notifications"><p class="dashboard-notice-empty">Loading your notifications…</p></div>
-                </section>
-                <div class="table-container">
-                    <h2>How AgentCoPilot works</h2>
-                    <p class="text-muted">Buyers search the properties sellers publish. AI interprets buyer requirements and ranks matching listings using the facts provided by sellers. Property availability and seller claims are not independently verified by AI.</p>
-                </div>
-            </div>
-        </main>
-    </div>
-    
-    <!-- Load Icons & Script -->
-    <script>lucide.createIcons();</script>
-<script type="module" src="./script.js?v=hamburger-light-fix-20261126"></script>
-<script type="module" src="./premium-member.js?v=20261128"></script>
-</body>
-</html>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="./index.html"><span class="brandmark">AC</span>AgentCoPilot</a><nav class="links" id="mainLinks"><a href="#marketplace">Explore</a><a href="#ai">AI Tools</a><a href="#how">How it works</a><a href="#trust">Trust & safety</a></nav><div class="actions"><button class="btn theme" id="themeToggle" aria-label="Toggle colour theme">☼</button><a class="btn ghost login" href="./login.html">Log in</a><a class="btn primary" href="./register.html">Get started</a><button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div></div></header>
+<main>
+<section class="wrap hero"><div><span class="eyebrow">One marketplace. More possibilities.</span><h1>Find property. Discover businesses. <span>Unlock opportunity.</span></h1><p>AgentCoPilot brings property, websites, companies and business opportunities into one global marketplace—supported by AI-powered discovery tools.</p><div class="hero-cta"><a class="btn primary" href="./market-hub.html">Explore the marketplace <span>→</span></a><a class="btn ghost" href="./register.html">List what you offer</a></div><div class="trustline"><span>Four marketplace categories</span><span>Global-first discovery</span><span>Seller review process</span></div></div><div class="hero-visual"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85" alt="Contemporary luxury home surrounded by landscaped gardens"></div><div class="float-pill">Discover more than property ✦</div><div class="float-card"><strong>One place to explore</strong><small>Homes · Websites · Companies · Opportunities</small></div></div></section>
+<section class="section" id="marketplace"><div class="wrap"><div class="section-head"><span class="kicker">Explore the marketplace</span><h2>Whatever you're looking to buy, sell or discover.</h2><p>AgentCoPilot has grown beyond real estate. Choose a category and find the right kind of opportunity.</p></div><div class="category-grid">
+<a class="category" href="./market-hub.html#property"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Modern residential property"><div class="category-copy"><small>01 · Real estate</small><h3>Properties</h3><p>Homes, apartments, land and rentals.</p><span class="arrow">Explore properties →</span></div></a>
+<a class="category" href="./market-hub.html#website"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Website analytics dashboard on a screen"><div class="category-copy"><small>02 · Digital assets</small><h3>Websites</h3><p>Discover online businesses and digital assets.</p><span class="arrow">Explore websites →</span></div></a>
+<a class="category" href="./market-hub.html#company"><img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Modern corporate office interior"><div class="category-copy"><small>03 · Business</small><h3>Companies</h3><p>Find businesses and companies for sale.</p><span class="arrow">Explore companies →</span></div></a>
+<a class="category" href="./market-hub.html#opportunity"><img loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="Business professionals collaborating at a table"><div class="category-copy"><small>04 · Growth</small><h3>Opportunities</h3><p>Explore partnerships and ventures.</p><span class="arrow">Explore opportunities →</span></div></a>
+</div></div></section>
+<section class="section" id="ai"><div class="wrap feature-band"><img loading="lazy" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85" alt="Team using digital tools to analyse and plan business decisions"><div><span class="kicker">Smarter discovery</span><h2>Meet your AI-powered copilot.</h2><p>Describe what you're looking for in natural language. AgentCoPilot's AI tools help interpret your needs and guide your search across available marketplace listings.</p><div class="feature-list"><div><span class="check">✓</span><span>Search with everyday language instead of complicated filters.</span></div><div><span class="check">✓</span><span>Explore property and business opportunities in one experience.</span></div><div><span class="check">✓</span><span>Review listing details while keeping verification and seller claims clearly distinguished.</span></div></div><a class="btn primary" href="./ai-tools.html">Launch AI Tools →</a></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><span class="kicker">A wider world of possibilities</span><h2>See what AgentCoPilot brings together.</h2><p>From places to live to digital assets and growing businesses, explore a marketplace built for more kinds of transactions.</p></div><div class="gallery"><figure><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=80" alt="Bright contemporary home interior"><figcaption>Spaces worth discovering</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" alt="Creative digital website design on a desktop"><figcaption>Digital assets</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80" alt="Professional workspace"><figcaption>Companies</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Modern collaborative office"><figcaption>New opportunities</figcaption></figure><figure><img loading="lazy" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Modern commercial building architecture"><figcaption>Business spaces</figcaption></figure></div></div></section>
+<section class="section" id="how"><div class="wrap"><div class="section-head"><span class="kicker">Simple by design</span><h2>From discovery to your next move.</h2><p>Whether you're buying, selling or exploring, start with a few straightforward steps.</p></div><div class="steps"><article class="step"><b>01</b><h3>Explore</h3><p>Browse property, websites, companies and opportunities that interest you.</p></article><article class="step"><b>02</b><h3>Connect</h3><p>Create an account, review listing information and send an enquiry to the seller.</p></article><article class="step"><b>03</b><h3>Move forward</h3><p>Continue discussions, carry out your own due diligence and agree next steps directly.</p></article></div></div></section>
+<section class="section" id="trust"><div class="wrap feature-band"><img loading="lazy" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=85" alt="Business documents being reviewed carefully"><div><span class="kicker">Trust matters</span><h2>Built with a review-first mindset.</h2><p>AgentCoPilot is developing layered seller checks and listing review workflows. Email checks, identity checks and proof of ownership are different levels of assurance—not interchangeable badges.</p><div class="feature-list"><div><span class="check">✓</span><span>Marketplace listings are subject to review processes.</span></div><div><span class="check">✓</span><span>Identity and ownership evidence should be checked separately.</span></div><div><span class="check">✓</span><span>Buyers should independently verify important claims before paying.</span></div></div><a class="btn ghost" href="./faq.html">Read marketplace FAQs</a></div></div></section>
+<section class="section"><div class="wrap launch"><div><span class="kicker" style="color:#8ee6df">For invited businesses</span><h2>Be part of AgentCoPilot's founding listings.</h2><p>Companies invited directly by AgentCoPilot can receive a complimentary 14-day listing period, subject to eligibility and listing review.</p></div><a class="btn" href="./contact.html?topic=founding-listing">Ask about an invitation →</a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-inner"><a class="brand" href="./index.html"><span class="brandmark">AC</span>AgentCoPilot</a><div class="footer-links"><a href="./market-hub.html">Marketplace</a><a href="./ai-tools.html">AI Tools</a><a href="./contact.html">Contact</a><a href="./faq.html">FAQs</a><a href="./login.html">Log in</a><a href="./register.html">Sign up</a></div></div><p class="fineprint">AgentCoPilot is a marketplace and discovery platform. Listings and seller-provided information are not guarantees of ownership, authenticity, availability or investment performance. Conduct independent due diligence before any transaction.</p><p class="fineprint">© <span id="year"></span> AgentCoPilot. All rights reserved.</p></div></footer>
+<script>
+(()=>{const root=document.documentElement;const saved=localStorage.getItem('agentcopilot-theme');if(saved==='light')root.dataset.theme='light';const toggle=document.getElementById('themeToggle');toggle.addEventListener('click',()=>{const light=root.dataset.theme!=='light';root.dataset.theme=light?'light':'dark';localStorage.setItem('agentcopilot-theme',light?'light':'dark');});const menu=document.getElementById('menuToggle'),links=document.getElementById('mainLinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();})();
+</script>
+</body></html>
