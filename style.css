@@ -410,8 +410,7 @@ html[data-theme="light"] .account-page h1{color:#0f172a!important;-webkit-text-f
 html[data-theme="light"] .account-page .account-eyebrow{color:#475569!important;-webkit-text-fill-color:#475569!important}
 
 /* Official AgentCoPilot brand image */
-.logo-icon{background-image:url('./a_clean_high_resolution_logo_branding_image_on_a.png')!important;background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;background-color:transparent!important}
-.logo-icon i{display:none!important}
+/* Legacy logo background removed: the sidebar logo is rendered by the img element only. */
 
 /* Official AgentCoPilot sidebar logo: use the image element, never stack it over the old home icon. */
 .sidebar img.logo-icon{display:block!important;width:38px!important;height:38px!important;min-width:38px!important;object-fit:contain!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;background-image:none!important;flex:0 0 38px!important}
